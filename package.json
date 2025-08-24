@@ -1,0 +1,46 @@
+{
+    "name": "golang-code-extractor",
+    "displayName": "Golang Code Extractor",
+    "description": "Extract selected code into a new function with automatic parameter handling",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "golang-code-extractor.extractToFunction",
+                "title": "Golang: Extract Selection to Function"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "golang-code-extractor.extractToFunction",
+                "key": "ctrl+shift+e",
+                "mac": "cmd+shift+e",
+                "when": "editorLangId == go && editorHasSelection"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint . --ext .ts,.tsx",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/node": "16.x",
+        "@types/vscode": "^1.74.0",
+        "@typescript-eslint/eslint-plugin": "^5.0.0",
+        "@typescript-eslint/parser": "^5.0.0",
+        "@vscode/test-electron": "^2.1.5",
+        "eslint": "^8.0.0",
+        "typescript": "^4.5.2"
+    }
+}
